@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пожелания для Артёма · Новый год</title>
+  <meta name="description" content="Пожелания от родных, сохранённые на этом сайте.">
+  <meta name="theme-color" content="#fdf8f4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="wishes">
+  <a class="skip-link" href="#wishesList">Перейти к пожеланиям</a>
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="snow" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <a class="page__back" href="index.html">← На главную</a>
+
+    <header class="page__head">
+      <p class="section__kicker">Собрано с любовью</p>
+      <h1 class="page__title">Пожелания для <span data-author-genitive>Артёма</span></h1>
+      <p class="page__sub" id="wishesSub">Здесь хранятся пожелания, которые родные написали на сайте. Они сохраняются в этом браузере — их можно скопировать или скачать файлом. Все пожелания также видны внизу главной страницы.</p>
+      <div class="page__meta">
+        <span class="badge" id="wishesCount">Пока пусто</span>
+        <span class="badge">Новый год</span>
+      </div>
+    </header>
+
+    <div class="wishes-list" id="wishesList"></div>
+
+    <div class="page__actions" id="wishesActions" hidden>
+      <button class="btn btn--gold btn--small" id="copyAllBtn" type="button">Скопировать все</button>
+      <button class="btn btn--ghost btn--small" id="downloadBtn" type="button">Скачать файлом</button>
+    </div>
+
+    <noscript>
+      <p class="noscript">Включите JavaScript, чтобы увидеть сохранённые пожелания.</p>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__sign">Сделано с любовью для самых родных <span aria-hidden="true">♥</span></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

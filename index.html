@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С Новым годом, родные! ✨</title>
+  <meta name="description" content="Новогодний сайт-подарок для самых родных: мам, папы, бабушек, сестёр и любимой девушки.">
+  <meta name="theme-color" content="#fdf8f4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#family">Перейти к поздравлениям</a>
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="snow" class="fx-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti" class="fx-canvas fx-canvas--top" aria-hidden="true"></canvas>
+
+  <!-- ==================== Шапка ==================== -->
+  <header class="hero" id="top">
+    <div class="garland" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="hero__eyebrow"><span aria-hidden="true">✦</span> <span id="targetYear">2027</span> год уже на пороге <span aria-hidden="true">✦</span></p>
+        <p class="hero__byline">Подарок от Артёма</p>
+        <h1 class="hero__title">С Новым годом,<br><span>мои родные!</span></h1>
+        <p class="hero__lead">Этот маленький сайт — мой подарок для вас. Выберите, кто вы, прочитайте своё поздравление и напишите мне пожелание — оно появится внизу страницы.</p>
+
+        <div class="hero__actions">
+          <button class="btn btn--gold" id="whoBtn" type="button">Выбрать, кто я</button>
+          <button class="btn btn--ghost" id="musicBtn" type="button" aria-pressed="false">♪ Включить музыку</button>
+        </div>
+
+        <div class="countdown" id="countdown" role="timer" aria-label="До Нового года осталось">
+          <p class="countdown__label">До Нового года осталось</p>
+          <div class="countdown__grid">
+            <div class="countdown__box"><strong id="cdDays">00</strong><span data-unit="days">дней</span></div>
+            <div class="countdown__box"><strong id="cdHours">00</strong><span data-unit="hours">часов</span></div>
+            <div class="countdown__box"><strong id="cdMinutes">00</strong><span data-unit="minutes">минут</span></div>
+            <div class="countdown__box"><strong id="cdSeconds">00</strong><span data-unit="seconds">секунд</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__tree" aria-hidden="true">
+        <svg class="tree" viewBox="0 0 320 420" role="img" aria-label="Новогодняя ёлка">
+          <defs>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3c4" stop-opacity=".95"/>
+              <stop offset="45%" stop-color="#f4c95d" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#f4c95d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="treeA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5ccb92"/>
+              <stop offset="100%" stop-color="#23805a"/>
+            </linearGradient>
+            <linearGradient id="treeB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#45b780"/>
+              <stop offset="100%" stop-color="#1b6b4b"/>
+            </linearGradient>
+            <radialGradient id="treeHalo" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#f4b7cc" stop-opacity=".4"/>
+              <stop offset="55%" stop-color="#f4c9a8" stop-opacity=".16"/>
+              <stop offset="100%" stop-color="#f4c9a8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="snowBank" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#b9c9ee" stop-opacity=".55"/>
+              <stop offset="55%" stop-color="#cdd8f4" stop-opacity=".32"/>
+              <stop offset="100%" stop-color="#cdd8f4" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="softGlow" x="-70%" y="-70%" width="240%" height="240%">
+              <feGaussianBlur stdDeviation="3.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- сияние -->
+          <circle cx="160" cy="205" r="188" fill="url(#treeHalo)"/>
+
+          <!-- снег у подножия -->
+          <ellipse cx="160" cy="396" rx="168" ry="30" fill="url(#snowBank)"/>
+
+          <!-- ствол -->
+          <rect x="148" y="338" width="24" height="46" rx="5" fill="#8a5a3c"/>
+
+          <!-- ярусы ёлки -->
+          <path d="M160 92 L104 188 H216 Z" fill="url(#treeA)"/>
+          <path d="M160 158 L82 268 H238 Z" fill="url(#treeB)"/>
+          <path d="M160 228 L58 356 H262 Z" fill="url(#treeA)"/>
+
+          <!-- блики на ветках -->
+          <path d="M160 96 L110 184" stroke="#9be7bd" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M160 162 L88 264" stroke="#9be7bd" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M160 232 L64 352" stroke="#9be7bd" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+          <!-- гирлянды-бусинки -->
+          <g fill="none" stroke="#ffe7ad" stroke-width="3.4" stroke-linecap="round" filter="url(#softGlow)" opacity=".95">
+            <path d="M131 172 Q160 196 189 172" stroke-dasharray=".1 14"/>
+            <path d="M106 254 Q160 288 214 254" stroke-dasharray=".1 15"/>
+            <path d="M86 340 Q160 382 234 340" stroke-dasharray=".1 16"/>
+          </g>
+
+          <!-- игрушки -->
+          <g>
+            <circle cx="146" cy="148" r="6.5" fill="#e0535f" filter="url(#softGlow)"/>
+            <ellipse cx="143.8" cy="145.6" rx="2" ry="1.4" fill="#fff" opacity=".65"/>
+            <circle cx="178" cy="160" r="5.2" fill="#f4c95d" filter="url(#softGlow)"/>
+            <circle cx="128" cy="236" r="7" fill="#6cc3ff" filter="url(#softGlow)"/>
+            <ellipse cx="125.6" cy="233.4" rx="2.2" ry="1.5" fill="#fff" opacity=".65"/>
+            <circle cx="190" cy="246" r="6" fill="#e0535f" filter="url(#softGlow)"/>
+            <circle cx="106" cy="324" r="7" fill="#f4c95d" filter="url(#softGlow)"/>
+            <ellipse cx="103.4" cy="321.2" rx="2.2" ry="1.5" fill="#fff" opacity=".65"/>
+            <circle cx="152" cy="308" r="6" fill="#e0535f" filter="url(#softGlow)"/>
+            <circle cx="210" cy="332" r="7" fill="#6cc3ff" filter="url(#softGlow)"/>
+            <ellipse cx="207.6" cy="329.4" rx="2.2" ry="1.5" fill="#fff" opacity=".65"/>
+            <circle cx="180" cy="292" r="5" fill="#f4c95d" filter="url(#softGlow)"/>
+            <circle cx="126" cy="298" r="4.6" fill="#6cc3ff" filter="url(#softGlow)"/>
+          </g>
+
+          <!-- звезда -->
+          <circle class="twinkle" cx="160" cy="62" r="46" fill="url(#starGlow)"/>
+          <polygon class="twinkle" points="160,32 167.4,51.9 188.5,52.7 171.9,65.9 177.6,86.3 160,74.5 142.4,86.3 148.1,65.9 131.5,52.7 152.6,51.9" fill="#ffd76a" filter="url(#softGlow)"/>
+
+          <!-- снежинки вокруг -->
+          <g fill="#b7a4e3" opacity=".75">
+            <circle cx="44" cy="120" r="2.4"/><circle cx="272" cy="96" r="2"/><circle cx="286" cy="200" r="2.6"/>
+            <circle cx="34" cy="232" r="2"/><circle cx="252" cy="290" r="2.2"/><circle cx="28" cy="340" r="2.4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Родные ==================== -->
+  <main>
+    <section class="section" id="family" aria-labelledby="familyTitle">
+      <div class="section__head reveal">
+        <p class="section__kicker">Найдите свою табличку</p>
+        <h2 class="section__title" id="familyTitle">Мои родные</h2>
+        <p class="section__sub">У каждого здесь своя именная табличка, личное поздравление и место, чтобы написать мне пожелание.</p>
+      </div>
+
+      <div class="cards" id="cards"></div>
+
+      <noscript>
+        <p class="noscript">Включите JavaScript — без него карточки с поздравлениями не откроются.</p>
+      </noscript>
+    </section>
+
+    <!-- ==================== Всем вместе ==================== -->
+    <section class="section section--together" aria-labelledby="togetherTitle">
+      <div class="together reveal">
+        <p class="section__kicker">Всем вместе</p>
+        <h2 class="section__title" id="togetherTitle">С Новым годом, моя семья!</h2>
+        <p class="together__text">Спасибо, что вы есть. Пусть новый год будет мирным, тёплым и счастливым для каждого из вас — а я постараюсь, чтобы поводов для радости стало ещё больше.</p>
+        <div class="together__actions">
+          <button class="btn btn--gold" id="generalBtn" type="button">Открыть общее поздравление</button>
+          <button class="btn btn--ghost" id="confettiBtn" type="button">Хлопушка!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Все пожелания ==================== -->
+    <section class="section section--wishes" id="wishes" aria-labelledby="wishesTitle">
+      <div class="section__head reveal">
+        <p class="section__kicker">Собрано с любовью</p>
+        <h2 class="section__title" id="wishesTitle">Пожелания для <span data-author-genitive>Артёма</span></h2>
+        <p class="section__sub">Здесь появляются все пожелания, которые вы написали. Они сохраняются в этом браузере — их можно скопировать или скачать файлом.</p>
+        <div class="wishes-meta">
+          <span class="badge" id="wishesCount">Пока пусто</span>
+          <span class="badge">Новый год</span>
+        </div>
+      </div>
+
+      <div class="wishes-list" id="wishesList"></div>
+
+      <div class="wishes-actions" id="wishesActions" hidden>
+        <button class="btn btn--gold btn--small" id="copyAllBtn" type="button">Скопировать все</button>
+        <button class="btn btn--ghost btn--small" id="downloadBtn" type="button">Скачать файлом</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__sign">Сделано с любовью для самых родных <span aria-hidden="true">♥</span></p>
+    <p class="footer__meta">Новый год · <span id="footerYear">2027</span> · <a href="wishes.html">Пожелания отдельной страницей</a></p>
+  </footer>
+
+  <!-- ==================== Модальное окно ==================== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="document">
+      <button class="modal__close" type="button" aria-label="Закрыть окно" data-close>✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
